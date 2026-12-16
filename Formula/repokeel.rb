@@ -1,7 +1,7 @@
 class Repokeel < Formula
   desc "GitHub governance, security posture, Git hooks, and daily workflow CLI"
   homepage "https://github.com/stand-sure-org/repokeel"
-  version "0.1.0"
+  version "0.1.1"
   license "Apache-2.0"
 
   depends_on "gh"
@@ -9,21 +9,21 @@ class Repokeel < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/stand-sure-org/repokeel/releases/download/v0.1.0/repokeel_0.1.0_darwin_arm64.tar.gz"
-      sha256 "36291692da4378a5798bd7c983adeefb155cd602fee2698ad7a80ee0e9ca25d4"
+      url "https://github.com/stand-sure-org/repokeel/releases/download/v0.1.1/repokeel_0.1.1_darwin_arm64.tar.gz"
+      sha256 "acea728984aa943b0f851edd365d7f26b969ce2385f98e3587c13a53ecb6d7b5"
     else
-      url "https://github.com/stand-sure-org/repokeel/releases/download/v0.1.0/repokeel_0.1.0_darwin_amd64.tar.gz"
-      sha256 "ed043a7540bd2a6617b31bd95cf5102d151132e83af68507897aa862ab8f6695"
+      url "https://github.com/stand-sure-org/repokeel/releases/download/v0.1.1/repokeel_0.1.1_darwin_amd64.tar.gz"
+      sha256 "afcf41aba43b00e96f623817329cfd41806899cf2528f704aca744a59e3cfae7"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/stand-sure-org/repokeel/releases/download/v0.1.0/repokeel_0.1.0_linux_arm64.tar.gz"
-      sha256 "5bd4120c43d5b3b6aba238d0cce58555016fe3c939fe64d4661ed8bab2c54fc4"
+      url "https://github.com/stand-sure-org/repokeel/releases/download/v0.1.1/repokeel_0.1.1_linux_arm64.tar.gz"
+      sha256 "bbb54bbae19d942dae6a09196d5d2d0362e6387d462fc46687ddc298701365aa"
     else
-      url "https://github.com/stand-sure-org/repokeel/releases/download/v0.1.0/repokeel_0.1.0_linux_amd64.tar.gz"
-      sha256 "abbe0964ce4722ec13d159c519d9487350918f594485ec0005d2dcbe4fcf9e14"
+      url "https://github.com/stand-sure-org/repokeel/releases/download/v0.1.1/repokeel_0.1.1_linux_amd64.tar.gz"
+      sha256 "01cb2bb59af00db3a0883708da4f82beedb9e42c0c5f86ae7ffdeb964c7f21f9"
     end
   end
 
@@ -39,6 +39,10 @@ class Repokeel < Formula
 
       Optional personal/organization defaults live in:
         ~/.config/repokeel/config.yaml
+
+      To enable `pr watch --on-merge` hooks (requires root ownership):
+        sudo install -d -o root -g wheel -m 755 /etc/repokeel /etc/repokeel/on-merge.d
+        sudo install -o root -g wheel -m 755 SCRIPT /etc/repokeel/on-merge.d/
     EOS
   end
 
