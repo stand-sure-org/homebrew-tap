@@ -3,8 +3,8 @@ class MorningBrew < Formula
 
   desc "Launchd-driven triage of Homebrew upgrades"
   homepage "https://github.com/stand-sure-org/morning-brew"
-  url "https://files.pythonhosted.org/packages/1c/6e/b77fc9cd485332f7a5b46455445388fac49f3d217020e5b003f8de016c45/morning_brew-0.1.0.tar.gz"
-  sha256 "d72681a926cf112514f1dfe4ecaecd06aa33a602e4aad91ed54f898a1e7f88d0"
+  url "https://files.pythonhosted.org/packages/a2/aa/b6a38f7814a503ba144ed87340e9af8baa322549bd5cc07ab32557eb0e5f/morning_brew-0.2.0.tar.gz"
+  sha256 "92094b8bca99b4dc94ed2bfebf5eb838516744b56955f4558a9bd7077037a522"
   license "Apache-2.0"
 
   depends_on "rust" => :build
@@ -98,6 +98,7 @@ class MorningBrew < Formula
 
   def install
     virtualenv_install_with_resources
+    generate_completions_from_executable(bin/"morning-brew", "completion")
   end
 
   def caveats
@@ -112,5 +113,6 @@ class MorningBrew < Formula
 
   test do
     assert_match "morning-brew", shell_output("#{bin}/morning-brew --help")
+    assert_match "_morning_brew", shell_output("#{bin}/morning-brew completion bash")
   end
 end
